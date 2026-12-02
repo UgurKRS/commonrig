@@ -4,6 +4,7 @@
   <nav aria-label="Main menu">
     <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Catalogue</a>
     @if (auth.user(); as user) {
+      <a routerLink="/gear/new" routerLinkActive="active">Add gear</a>
       <span class="user">Hi, {{ user.name }}</span>
       <button type="button" class="link-button" (click)="logout()">Log out</button>
     } @else {

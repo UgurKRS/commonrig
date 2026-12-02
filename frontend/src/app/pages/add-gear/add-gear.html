@@ -1,0 +1,71 @@
+<section class="form-page">
+  <h1>Add gear</h1>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="field">
+      <label for="category">Category</label>
+      <select
+        id="category"
+        formControlName="category_id"
+        [attr.aria-invalid]="showError('category_id')"
+        [attr.aria-describedby]="showError('category_id') ? 'category-error' : null"
+      >
+        <option [ngValue]="null" disabled>Choose a category</option>
+        @for (category of categories(); track category.id) {
+          <option [ngValue]="category.id">{{ category.name }}</option>
+        }
+      </select>
+      @if (showError('category_id')) {
+        <p id="category-error" class="field-error">Choose a category.</p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="brand">Brand</label>
+      <input
+        id="brand"
+        type="text"
+        formControlName="brand"
+        [attr.aria-invalid]="showError('brand')"
+        [attr.aria-describedby]="showError('brand') ? 'brand-error' : null"
+      />
+      @if (showError('brand')) {
+        <p id="brand-error" class="field-error">Brand is required.</p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="model">Model</label>
+      <input
+        id="model"
+        type="text"
+        formControlName="model"
+        [attr.aria-invalid]="showError('model')"
+        [attr.aria-describedby]="showError('model') ? 'model-error' : null"
+      />
+      @if (showError('model')) {
+        <p id="model-error" class="field-error">Model is required.</p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="condition">Condition</label>
+      <select id="condition" formControlName="condition">
+        @for (condition of conditions; track condition[0]) {
+          <option [ngValue]="condition[0]">{{ condition[1] }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="field field-check">
+      <input id="available" type="checkbox" formControlName="is_available" />
+      <label for="available">Available to lend</label>
+    </div>
+
+    @if (serverError(); as message) {
+      <p class="form-error" role="alert">{{ message }}</p>
+    }
+
+    <button type="submit" class="button" [disabled]="sending()">{{ sending() ? 'Saving...' : 'Save' }}</button>
+  </form>
+</section>

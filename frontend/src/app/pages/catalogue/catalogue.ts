@@ -1,5 +1,5 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { GearApi, GearCondition, GearItem } from '../../core/gear-api';
+import { CONDITION_LABELS, GearApi, GearItem } from '../../core/gear-api';
 
 @Component({
   imports: [],
@@ -14,12 +14,7 @@ export class Catalogue implements OnInit {
   protected readonly loading = signal(true);
   protected readonly loadError = signal(false);
 
-  protected readonly conditionLabels: Record<GearCondition, string> = {
-    new: 'New',
-    very_good: 'Very good',
-    good: 'Good',
-    fair: 'Fair',
-  };
+  protected readonly conditionLabels = CONDITION_LABELS;
 
   ngOnInit(): void {
     this.gearApi.getAll().subscribe({
