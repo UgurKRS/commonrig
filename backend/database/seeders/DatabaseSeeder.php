@@ -45,5 +45,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
         User::factory(6)->create();
+
+        $this->call(GearItemSeeder::class);
     }
 }
