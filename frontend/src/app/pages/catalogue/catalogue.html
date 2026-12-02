@@ -1,0 +1,25 @@
+<section>
+  <h1>Gear catalogue</h1>
+
+  @if (loading()) {
+    <p>Loading gear...</p>
+  } @else if (loadError()) {
+    <p class="form-error" role="alert">The catalogue could not be loaded. Try again later.</p>
+  } @else {
+    <ul class="grid">
+      @for (item of items(); track item.id) {
+        <li class="card">
+          <h2>{{ item.brand }} {{ item.model }}</h2>
+          <p class="category">{{ item.category.name }}</p>
+          <p>Condition: {{ conditionLabels[item.condition] }}</p>
+          <p class="owner">Lent by {{ item.owner.name }} in {{ item.owner.city }}</p>
+          <span class="badge" [class.badge-off]="!item.is_available">
+            {{ item.is_available ? 'Available' : 'Not available' }}
+          </span>
+        </li>
+      } @empty {
+        <li>There is no gear in the catalogue yet.</li>
+      }
+    </ul>
+  }
+</section>
