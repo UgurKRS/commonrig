@@ -12,6 +12,13 @@ export interface User {
   role: 'musician' | 'moderator' | 'admin';
 }
 
+export interface RegisterData {
+  name: string;
+  email: string;
+  password: string;
+  city: string;
+}
+
 interface AuthResponse {
   user: User;
   token: string;
@@ -31,6 +38,12 @@ export class Auth {
   login(email: string, password: string): Observable<AuthResponse> {
     return this.http
       .post<AuthResponse>(`${environment.apiUrl}/login`, { email, password })
+      .pipe(tap((response) => this.saveSession(response)));
+  }
+
+  register(data: RegisterData): Observable<AuthResponse> {
+    return this.http
+      .post<AuthResponse>(`${environment.apiUrl}/register`, data)
       .pipe(tap((response) => this.saveSession(response)));
   }
 

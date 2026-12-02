@@ -1,4 +1,4 @@
-<section class="login">
+<section class="form-page">
   <h1>Log in</h1>
 
   <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
@@ -42,4 +42,6 @@
       {{ sending() ? 'Logging in...' : 'Log in' }}
     </button>
   </form>
+
+  <p class="form-footer">No account yet? <a routerLink="/register">Create one</a></p>
 </section>
